@@ -1,0 +1,28 @@
+server:
+  port: "8080"
+  mode: "debug"
+
+database:
+  host: "mysql"
+  port: "3306"
+  user: "root"
+  password: "root123456"
+  dbname: "b2b_website"
+
+redis:
+  host: "redis"
+  port: "6379"
+  password: ""
+  db: 0
+
+minio:
+  endpoint: "minio:9000"
+  accesskey: "minioadmin"
+  secretkey: "minioadmin"
+  bucket: "b2b-website"
+  usessl: false
+  publicurl: "http://localhost:9000"
+
+jwt:
+  secret: "your-jwt-secret-key-change-in-production"
+  expiretime: 24

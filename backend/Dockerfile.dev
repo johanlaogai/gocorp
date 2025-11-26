@@ -1,0 +1,18 @@
+FROM golang:1.23-alpine
+
+WORKDIR /app
+
+# 安装 air 热重载工具
+RUN go install github.com/air-verse/air@v1.52.3
+
+# 安装必要工具
+RUN apk add --no-cache git
+
+# 复制 go mod 文件
+COPY go.mod go.sum ./
+RUN go mod download
+
+EXPOSE 8080
+
+# 使用 air 实现热重载
+CMD ["air", "-c", ".air.toml"]
